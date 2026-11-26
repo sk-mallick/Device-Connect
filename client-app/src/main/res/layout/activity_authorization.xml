@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dc_bg_app"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="@dimen/dc_space_16">
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.DC.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="@color/dc_bg_dialog"
+        app:cardCornerRadius="@dimen/dc_radius_dialog">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/dc_space_20">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Authorize Sharing Session"
+                android:textAppearance="@style/TextAppearance.DC.Title" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dc_space_6"
+                android:text="Select which resources the Admin device may control during this ongoing session. Sensors stay off until started."
+                android:textAppearance="@style/TextAppearance.DC.Secondary" />
+
+            <CheckBox
+                android:id="@+id/checkCamera"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dc_space_12"
+                android:text="Live Camera (Front &amp; Rear)"
+                android:textColor="@color/dc_text_primary" />
+
+            <CheckBox
+                android:id="@+id/checkMicrophone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Live Microphone Audio"
+                android:textColor="@color/dc_text_primary" />
+
+            <CheckBox
+                android:id="@+id/checkLocation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Live GPS Location"
+                android:textColor="@color/dc_text_primary" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dc_space_10"
+                android:text="This session remains active until you tap Stop Sharing or disconnect. An ongoing notification stays visible."
+                android:textAppearance="@style/TextAppearance.DC.Helper" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dc_space_16"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/declineAuthButton"
+                    style="@style/Widget.DC.Button.Danger"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/dc_space_6"
+                    android:layout_weight="1"
+                    android:text="Decline" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/approveAuthButton"
+                    style="@style/Widget.DC.Button.Primary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/dc_space_6"
+                    android:layout_weight="1"
+                    android:text="Authorize" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

@@ -1,0 +1,12 @@
+# Replace connect.yourdomain.com with your actual domain pointing to your VPS.
+# Caddy automatically provisions and renews Let's Encrypt TLS certificates
+# and proxies both HTTPS REST requests and WSS Socket.IO connections.
+
+connect.yourdomain.com {
+    encode gzip zstd
+
+    reverse_proxy device-connect:3000 {
+        header_up X-Forwarded-Proto {scheme}
+        header_up X-Real-IP {remote_host}
+    }
+}

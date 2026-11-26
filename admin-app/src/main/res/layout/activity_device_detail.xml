@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/detailRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dc_bg_app"
+    android:orientation="vertical">
+
+    <!-- Compact Top Header (Back, Device Name, Online Pill, Overflow Menu) -->
+    <LinearLayout
+        android:id="@+id/detailAppBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/dc_bg_header"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/dc_space_8"
+        android:paddingVertical="@dimen/dc_space_8">
+
+        <ImageButton
+            android:id="@+id/backButton"
+            android:layout_width="@dimen/dc_touch_target_min"
+            android:layout_height="@dimen/dc_touch_target_min"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Back"
+            android:src="@drawable/dc_ic_back"
+            app:tint="@color/dc_text_primary" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/dc_space_4"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/detailDeviceName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Device"
+                android:textAppearance="@style/TextAppearance.DC.Title" />
+
+            <TextView
+                android:id="@+id/detailDeviceMeta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.DC.Helper" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/detailOnlineBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/dc_bg_pill"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="3dp"
+            android:text="Offline"
+            android:textAppearance="@style/TextAppearance.DC.Badge" />
+
+        <ImageButton
+            android:id="@+id/detailOverflowBtn"
+            android:layout_width="@dimen/dc_touch_target_min"
+            android:layout_height="@dimen/dc_touch_target_min"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Device options"
+            android:src="@drawable/dc_ic_more"
+            app:tint="@color/dc_text_secondary" />
+    </LinearLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/dc_divider" />
+
+    <!-- Scrollable Content -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/detailScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/dc_space_16"
+            android:paddingVertical="@dimen/dc_space_12">
+
+            <!-- Concise Sharing Session Status Strip -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.DC.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/dc_space_12"
+                    android:paddingVertical="@dimen/dc_space_10">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/authStatusTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Session Not Authorized"
+                            android:textAppearance="@style/TextAppearance.DC.CardHeading" />
+
+                        <TextView
+                            android:id="@+id/authStatusSubtitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Authorize once to control approved resources."
+                            android:textAppearance="@style/TextAppearance.DC.Helper" />
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/requestAuthButton"
+                        style="@style/Widget.DC.Button.Primary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:minHeight="40dp"
+                        android:text="Authorize" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/revokeSessionButton"
+                        style="@style/Widget.DC.Button.Danger"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:minHeight="40dp"
+                        android:text="End"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Segmented Tabs: Camera | Audio | Location -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dc_space_12"
+                android:background="@drawable/dc_bg_code_box"
+                android:orientation="horizontal"
+                android:padding="4dp">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/tabCameraBtn"
+                    style="@style/Widget.DC.Button.Primary"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:minHeight="44dp"
+                    android:paddingHorizontal="6dp"
+                    android:text="Camera"
+                    android:textSize="13sp"
+                    app:icon="@drawable/dc_ic_camera"
+                    app:iconGravity="textStart"
+                    app:iconPadding="6dp"
+                    app:iconSize="16dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/tabMicBtn"
+                    style="@style/Widget.DC.Button.Tertiary"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:minHeight="44dp"
+                    android:paddingHorizontal="6dp"
+                    android:text="Audio"
+                    android:textSize="13sp"
+                    app:icon="@drawable/dc_ic_mic"
+                    app:iconGravity="textStart"
+                    app:iconPadding="6dp"
+                    app:iconSize="16dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/tabLocationBtn"
+                    style="@style/Widget.DC.Button.Tertiary"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:minHeight="44dp"
+                    android:paddingHorizontal="6dp"
+                    android:text="Location"
+                    android:textSize="13sp"
+                    app:icon="@drawable/dc_ic_location"
+                    app:iconGravity="textStart"
+                    app:iconPadding="6dp"
+                    app:iconSize="16dp" />
+            </LinearLayout>
+
+            <!-- CAMERA SECTION -->
+            <LinearLayout
+                android:id="@+id/cameraSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dc_space_12"
+                android:orientation="vertical">
+
+                <!-- Rounded Video Preview Card (Compact when idle, expands when active) -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/videoCard"
+                    style="@style/Widget.DC.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="#0B0B0B">
+
+                    <FrameLayout
+                        android:id="@+id/videoContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="176dp"
+                        android:background="#0B0B0B">
+
+                        <org.webrtc.SurfaceViewRenderer
+                            android:id="@+id/remoteVideoRenderer"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+
+                        <LinearLayout
+                            android:id="@+id/cameraPlaceholder"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="#E6101010"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="@dimen/dc_space_16">
+
+                            <ImageView
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:contentDescription="Camera preview"
+                                android:src="@drawable/dc_ic_camera"
+                                app:tint="@color/dc_text_muted" />
+
+                            <TextView
+                                android:id="@+id/cameraOverlayText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/dc_space_8"
+                                android:gravity="center"
+                                android:text="Camera idle"
+                                android:textAppearance="@style/TextAppearance.DC.Secondary" />
+                        </LinearLayout>
+                    </FrameLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dc_space_8"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/cameraFeatureBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/dc_bg_pill"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="3dp"
+                        android:text="Idle"
+                        android:textAppearance="@style/TextAppearance.DC.Badge" />
+
+                    <TextView
+                        android:id="@+id/cameraQualityText"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/dc_space_8"
+                        android:layout_weight="1"
+                        android:fontFamily="monospace"
+                        android:text="--"
+                        android:textAppearance="@style/TextAppearance.DC.Helper" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- AUDIO SECTION -->
+            <LinearLayout
+                android:id="@+id/micSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dc_space_12"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.DC.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/dc_space_16">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/micFeatureBadge"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/dc_bg_pill"
+                                android:paddingHorizontal="10dp"
+                                android:paddingVertical="3dp"
+                                android:text="Idle"
+                                android:textAppearance="@style/TextAppearance.DC.Badge" />
+
+                            <TextView
+                                android:id="@+id/micQualityText"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/dc_space_8"
+                                android:layout_weight="1"
+                                android:fontFamily="monospace"
+                                android:text="--"
+                                android:textAppearance="@style/TextAppearance.DC.Helper" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/micStatusMessage"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dc_space_10"
+                            android:text="Audio stream idle"
+                            android:textAppearance="@style/TextAppearance.DC.Secondary" />
+
+                        <ProgressBar
+                            android:id="@+id/micLevelBar"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="10dp"
+                            android:layout_marginTop="@dimen/dc_space_10"
+                            android:max="100"
+                            android:progress="0"
+                            android:progressTint="@color/dc_link" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- LOCATION SECTION -->
+            <LinearLayout
+                android:id="@+id/locationSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dc_space_12"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.DC.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/dc_space_16">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/locFeatureBadge"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/dc_bg_pill"
+                                android:paddingHorizontal="10dp"
+                                android:paddingVertical="3dp"
+                                android:text="Idle"
+                                android:textAppearance="@style/TextAppearance.DC.Badge" />
+
+                            <TextView
+                                android:id="@+id/locUpdatedText"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/dc_space_8"
+                                android:layout_weight="1"
+                                android:text="No live location"
+                                android:textAppearance="@style/TextAppearance.DC.Helper" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/locStatusMessage"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dc_space_8"
+                            android:textColor="@color/dc_warning"
+                            android:textSize="12sp"
+                            android:visibility="gone" />
+
+                        <TextView
+                            android:id="@+id/locCoordsText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dc_space_10"
+                            android:background="@drawable/dc_bg_code_box"
+                            android:fontFamily="monospace"
+                            android:padding="@dimen/dc_space_12"
+                            android:text="Latitude:  --\nLongitude: --\nAccuracy:  --"
+                            android:textColor="@color/dc_info"
+                            android:textIsSelectable="true"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dc_space_8"
+                            android:text="Coordinate fallback works offline over Wi-Fi. Use Open Map when online map tiles are available."
+                            android:textAppearance="@style/TextAppearance.DC.Helper" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- CONTEXTUAL BOTTOM ACTION BAR (1 Primary Toggle + Compact 48dp Secondary Icon Actions) -->
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/dc_divider" />
+
+    <LinearLayout
+        android:id="@+id/contextualActionBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/dc_bg_header"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/dc_space_16"
+        android:paddingVertical="@dimen/dc_space_10">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/primaryActionBtn"
+            style="@style/Widget.DC.Button.Primary"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/dc_button_min_height"
+            android:layout_weight="1"
+            android:text="Start Camera" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/secondaryActionBtn1"
+            style="@style/Widget.DC.Button.Secondary"
+            android:layout_width="@dimen/dc_touch_target_min"
+            android:layout_height="@dimen/dc_touch_target_min"
+            android:layout_marginStart="@dimen/dc_space_8"
+            android:contentDescription="Secondary action"
+            android:padding="0dp"
+            app:icon="@drawable/dc_ic_switch_camera"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
+            app:iconSize="20dp"
+            app:iconTint="@color/dc_text_primary" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/secondaryActionBtn2"
+            style="@style/Widget.DC.Button.Secondary"
+            android:layout_width="@dimen/dc_touch_target_min"
+            android:layout_height="@dimen/dc_touch_target_min"
+            android:layout_marginStart="@dimen/dc_space_8"
+            android:contentDescription="Secondary action 2"
+            android:padding="0dp"
+            app:icon="@drawable/dc_ic_fullscreen"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
+            app:iconSize="20dp"
+            app:iconTint="@color/dc_text_primary" />
+    </LinearLayout>
+</LinearLayout>

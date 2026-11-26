@@ -1,0 +1,4 @@
+-keep class org.webrtc.** { *; }
+-dontwarn org.webrtc.**
+-keep class io.ktor.** { *; }
+-dontwarn io.ktor.**

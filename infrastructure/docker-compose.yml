@@ -1,0 +1,55 @@
+services:
+  device-connect:
+    build:
+      context: ..
+      dockerfile: infrastructure/Dockerfile
+    container_name: device-connect-server
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      TRUST_PROXY: 1
+      COOKIE_SECURE: "true"
+      DB_PATH: /app/server/data/device-connect.db
+    volumes:
+      - device_connect_data:/app/server/data
+    networks:
+      - dc_net
+
+  # Automatic HTTPS (Let's Encrypt) + WebSocket reverse proxy
+  caddy:
+    image: caddy:2-alpine
+    container_name: device-connect-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - device-connect
+    networks:
+      - dc_net
+
+  # Self-hosted STUN + TURN relay for cross-network / CGNAT / mobile data WebRTC traversal
+  coturn:
+    image: coturn/coturn:4.6.2-alpine
+    container_name: device-connect-coturn
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./coturn/turnserver.conf:/etc/coturn/turnserver.conf:ro
+    command: ["-c", "/etc/coturn/turnserver.conf"]
+
+volumes:
+  device_connect_data:
+  caddy_data:
+  caddy_config:
+
+networks:
+  dc_net:
+    driver: bridge

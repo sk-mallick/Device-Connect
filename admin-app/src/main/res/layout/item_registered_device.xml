@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/dc_space_6"
+    android:background="@drawable/dc_bg_code_box"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/dc_space_10"
+    android:paddingVertical="@dimen/dc_space_8">
+
+    <View
+        android:id="@+id/itemStatusDot"
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:background="@drawable/dc_bg_status_dot" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/dc_space_10"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/itemDeviceName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.DC.Body"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/itemDeviceSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.DC.Helper" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/itemSharingPill"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/dc_space_4"
+        android:background="@drawable/dc_bg_pill"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="2dp"
+        android:textAppearance="@style/TextAppearance.DC.Badge"
+        android:visibility="gone" />
+
+    <ImageButton
+        android:id="@+id/itemOverflowBtn"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="More actions"
+        android:src="@drawable/dc_ic_more"
+        app:tint="@color/dc_text_secondary" />
+</LinearLayout>

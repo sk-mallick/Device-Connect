@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dc_bg_app"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/onboardingRoot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/dc_space_16"
+        android:paddingVertical="@dimen/dc_space_16">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Permissions Setup"
+            android:textAppearance="@style/TextAppearance.DC.Title" />
+
+        <TextView
+            android:id="@+id/onboardingSummaryText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Configure permissions once. Sensors stay off until you authorize a session."
+            android:textAppearance="@style/TextAppearance.DC.Secondary" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.DC.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dc_space_16">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/dc_space_12">
+
+                <!-- Camera -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/dc_icon_std"
+                        android:layout_height="@dimen/dc_icon_std"
+                        android:contentDescription="Camera"
+                        android:src="@drawable/dc_ic_camera"
+                        app:tint="@color/dc_link" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/dc_space_10"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Camera"
+                            android:textAppearance="@style/TextAppearance.DC.Body" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Live camera sharing &amp; QR pairing"
+                            android:textAppearance="@style/TextAppearance.DC.Helper" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/permCameraBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/dc_bg_pill"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="3dp"
+                        android:textAppearance="@style/TextAppearance.DC.Badge" />
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="@dimen/dc_space_10" android:background="@color/dc_divider" />
+
+                <!-- Microphone -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/dc_icon_std"
+                        android:layout_height="@dimen/dc_icon_std"
+                        android:contentDescription="Microphone"
+                        android:src="@drawable/dc_ic_mic"
+                        app:tint="@color/dc_auth" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/dc_space_10"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Microphone"
+                            android:textAppearance="@style/TextAppearance.DC.Body" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Live audio streaming when approved"
+                            android:textAppearance="@style/TextAppearance.DC.Helper" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/permMicBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/dc_bg_pill"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="3dp"
+                        android:textAppearance="@style/TextAppearance.DC.Badge" />
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="@dimen/dc_space_10" android:background="@color/dc_divider" />
+
+                <!-- Location -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/dc_icon_std"
+                        android:layout_height="@dimen/dc_icon_std"
+                        android:contentDescription="Location"
+                        android:src="@drawable/dc_ic_location"
+                        app:tint="@color/dc_success" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/dc_space_10"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Location (GPS)"
+                            android:textAppearance="@style/TextAppearance.DC.Body" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Precise GPS coordinates during active sessions"
+                            android:textAppearance="@style/TextAppearance.DC.Helper" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/permLocationBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/dc_bg_pill"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="3dp"
+                        android:textAppearance="@style/TextAppearance.DC.Badge" />
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="@dimen/dc_space_10" android:background="@color/dc_divider" />
+
+                <!-- Notifications -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/dc_icon_std"
+                        android:layout_height="@dimen/dc_icon_std"
+                        android:contentDescription="Notifications"
+                        android:src="@drawable/dc_ic_server"
+                        app:tint="@color/dc_warning" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/dc_space_10"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Notifications"
+                            android:textAppearance="@style/TextAppearance.DC.Body" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Visible indicator while sharing is active"
+                            android:textAppearance="@style/TextAppearance.DC.Helper" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/permNotifBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/dc_bg_pill"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="3dp"
+                        android:textAppearance="@style/TextAppearance.DC.Badge" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/grantNextPermissionButton"
+            style="@style/Widget.DC.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dc_space_16"
+            android:text="Grant Missing Permissions" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/locationSettingsButton"
+            style="@style/Widget.DC.Button.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dc_space_8"
+            android:text="Enable Device Location"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/openSettingsButton"
+            style="@style/Widget.DC.Button.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dc_space_8"
+            android:text="Open App Settings" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/continueButton"
+            style="@style/Widget.DC.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dc_space_8"
+            android:text="Continue" />
+    </LinearLayout>
+</ScrollView>

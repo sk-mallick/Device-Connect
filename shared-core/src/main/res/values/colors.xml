@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Refined High-Contrast Dark Charcoal Surface Tokens -->
+    <color name="dc_bg_app">#101010</color>
+    <color name="dc_bg_header">#151515</color>
+    <color name="dc_bg_card">#191919</color>
+    <color name="dc_bg_dialog">#202020</color>
+    <color name="dc_bg_elevated">#222222</color>
+    <color name="dc_bg_input">#141414</color>
+    <color name="dc_bg_disabled">#2B2B2B</color>
+    <color name="dc_border">#303030</color>
+    <color name="dc_divider">#2A2A2A</color>
+    <color name="dc_border_focused">#60A5FA</color>
+
+    <!-- High-Contrast Text Tokens (WCAG AA on #101010 / #191919) -->
+    <color name="dc_text_primary">#F5F5F5</color>
+    <color name="dc_text_secondary">#B0B0B0</color>
+    <color name="dc_text_muted">#A3A3A3</color>
+    <color name="dc_text_placeholder">#8F8F8F</color>
+    <color name="dc_text_disabled">#707070</color>
+
+    <!-- Functional Semantic Accents -->
+    <color name="dc_primary">#2563EB</color>
+    <color name="dc_primary_pressed">#1D4ED8</color>
+    <color name="dc_on_primary">#FFFFFF</color>
+    <color name="dc_link">#60A5FA</color>
+    <color name="dc_success">#22C55E</color>
+    <color name="dc_success_bg">#142E1D</color>
+    <color name="dc_error">#EF4444</color>
+    <color name="dc_error_text">#F87171</color>
+    <color name="dc_error_bg">#331616</color>
+    <color name="dc_warning">#F59E0B</color>
+    <color name="dc_warning_bg">#332610</color>
+    <color name="dc_info">#38BDF8</color>
+    <color name="dc_info_bg">#112836</color>
+    <color name="dc_auth">#A78BFA</color>
+    <color name="dc_auth_bg">#241D36</color>
+</resources>

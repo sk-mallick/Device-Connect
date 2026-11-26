@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="dc_space_4">4dp</dimen>
+    <dimen name="dc_space_6">6dp</dimen>
+    <dimen name="dc_space_8">8dp</dimen>
+    <dimen name="dc_space_10">10dp</dimen>
+    <dimen name="dc_space_12">12dp</dimen>
+    <dimen name="dc_space_16">16dp</dimen>
+    <dimen name="dc_space_20">20dp</dimen>
+
+    <dimen name="dc_radius_card">12dp</dimen>
+    <dimen name="dc_radius_input">10dp</dimen>
+    <dimen name="dc_radius_button">10dp</dimen>
+    <dimen name="dc_radius_dialog">14dp</dimen>
+    <dimen name="dc_radius_pill">100dp</dimen>
+
+    <dimen name="dc_app_bar_height">56dp</dimen>
+    <dimen name="dc_button_min_height">48dp</dimen>
+    <dimen name="dc_touch_target_min">48dp</dimen>
+    <dimen name="dc_icon_std">20dp</dimen>
+    <dimen name="dc_stroke">1dp</dimen>
+</resources>

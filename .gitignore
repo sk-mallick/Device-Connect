@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+server/node_modules/
+
+# Environment & Secrets
+.env
+.env.local
+.env.production
+*.pem
+*.key
+*.crt
+*.jks
+*.keystore
+keystore.properties
+
+# Database files
+*.db
+*.db-shm
+*.db-wal
+server/data/
+
+# Android / Gradle build outputs
+.gradle/
+.kotlin/
+local.properties
+build/
+**/build/
+**/.gradle/
+**/.kotlin/
+.idea/
+captures/
+admin-app/src/main/assets/distribution/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Device Connect · Admin Dashboard</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <img src="/assets/logo.svg" alt="" width="20" height="20">
+      </div>
+      <div>
+        <h1>Device Connect</h1>
+        <small>Real-Time Android Sharing Console</small>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <span id="wsStatusBadge" class="status-badge">
+        <span class="status-dot"></span>
+        <span id="wsStatusText">Connecting</span>
+      </span>
+      <button type="button" id="openPairModalBtn" class="btn btn-primary btn-sm">Pair Device</button>
+      <button type="button" id="openSecurityModalBtn" class="btn btn-secondary btn-sm">Security</button>
+      <button type="button" id="logoutBtn" class="btn btn-secondary btn-sm">Logout</button>
+    </div>
+  </header>
+
+  <div id="defaultPasswordBanner" class="security-banner hidden" role="status">
+    <span>Local development password is active. Set a strong administrator password before exposing this dashboard to the internet.</span>
+    <button type="button" id="bannerChangePwBtn" class="btn btn-secondary btn-sm">Update Password</button>
+  </div>
+
+  <main class="container">
+    <!-- Essential Metrics Strip -->
+    <section class="stats-strip" aria-label="Device summary">
+      <div class="stat-item">
+        <span class="stat-label">Registered Devices</span>
+        <span id="statTotal" class="stat-value">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Online</span>
+        <span id="statOnline" class="stat-value success">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Offline</span>
+        <span id="statOffline" class="stat-value muted">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Active Sessions</span>
+        <span id="statActive" class="stat-value info">0</span>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <!-- Registered Devices List -->
+      <section class="card" aria-label="Registered devices">
+        <div class="card-header">
+          <span class="card-title">
+            Devices
+            <span id="deviceCountPill" class="badge badge-offline">0</span>
+          </span>
+          <button type="button" id="refreshDevicesBtn" class="btn btn-secondary btn-sm">Refresh</button>
+        </div>
+
+        <div class="toolbar">
+          <input
+            type="search"
+            id="deviceSearchInput"
+            placeholder="Search by device name, ID, or model..."
+            aria-label="Search devices"
+          >
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Device</th>
+                <th>Status</th>
+                <th>Last Seen</th>
+                <th>Sharing</th>
+                <th style="text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="deviceTableBody">
+              <tr>
+                <td colspan="5" style="text-align:center; color:var(--text-muted); padding:28px;">
+                  Loading devices...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Selected Device Details -->
+      <section class="card" aria-label="Device details">
+        <div id="noDeviceSelected" class="empty-state">
+          <h3>Select a Device</h3>
+          <p class="helper-text">Choose a registered Android device from the list to request live camera, microphone, or GPS location sharing.</p>
+        </div>
+
+        <div id="deviceDetailPanel" class="hidden">
+          <div class="card-header">
+            <div>
+              <div class="card-title">
+                <span id="detailDeviceName">Device</span>
+                <span id="detailDeviceStatus" class="badge badge-offline">Offline</span>
+              </div>
+              <div class="device-id-mono" id="detailDeviceId"></div>
+            </div>
+            <div class="row-actions">
+              <button type="button" id="detailRenameBtn" class="btn btn-secondary btn-sm">Rename</button>
+              <button type="button" id="detailUnpairBtn" class="btn btn-danger btn-sm">Unpair</button>
+            </div>
+          </div>
+
+          <div class="device-meta-bar" id="detailMetaBar"></div>
+
+          <!-- Compact Segmented Controls -->
+          <div class="segmented-tabs" role="tablist" aria-label="Sharing sections">
+            <button type="button" class="seg-btn active" data-tab="camera" role="tab" aria-selected="true">Camera</button>
+            <button type="button" class="seg-btn" data-tab="microphone" role="tab" aria-selected="false">Microphone</button>
+            <button type="button" class="seg-btn" data-tab="location" role="tab" aria-selected="false">Location</button>
+          </div>
+
+          <!-- CAMERA TAB -->
+          <div id="tab-camera" class="tab-panel active" role="tabpanel">
+            <div class="video-stage" id="cameraVideoStage">
+              <video id="remoteCameraVideo" autoplay playsinline muted></video>
+              <div id="cameraOverlay" class="stage-overlay">
+                <strong id="cameraOverlayTitle">Camera Inactive</strong>
+                <span id="cameraOverlaySubtitle" class="helper-text">Request camera sharing to start a live WebRTC video stream after user approval.</span>
+              </div>
+            </div>
+
+            <div id="cameraSessionBar" class="session-bar hidden">
+              <div class="session-metrics">
+                <span id="cameraConnState" class="badge badge-pending">Connecting</span>
+                <span id="cameraDuration">00:00</span>
+                <span id="cameraStatsText">--</span>
+              </div>
+              <div class="row-actions">
+                <button type="button" id="cameraFullscreenBtn" class="btn btn-secondary btn-sm">Fullscreen</button>
+                <button type="button" id="cameraStopBtn" class="btn btn-danger btn-sm">Stop Sharing</button>
+              </div>
+            </div>
+
+            <div id="cameraRequestBox" class="control-box">
+              <div class="control-row">
+                <div>
+                  <label for="cameraFacingSelect">Preferred Camera</label>
+                  <select id="cameraFacingSelect">
+                    <option value="rear">Rear Camera</option>
+                    <option value="front">Front Camera</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="cameraDurationSelect">Session Limit</label>
+                  <select id="cameraDurationSelect">
+                    <option value="5">5 minutes</option>
+                    <option value="15" selected>15 minutes</option>
+                    <option value="30">30 minutes</option>
+                    <option value="60">60 minutes</option>
+                  </select>
+                </div>
+              </div>
+              <button type="button" id="requestCameraBtn" class="btn btn-primary">Request Live Camera</button>
+            </div>
+          </div>
+
+          <!-- MICROPHONE TAB -->
+          <div id="tab-microphone" class="tab-panel" role="tabpanel">
+            <div class="audio-stage">
+              <canvas id="audioVisualizerCanvas" class="audio-canvas" width="520" height="76"></canvas>
+              <audio id="remoteMicAudio" autoplay></audio>
+              <div class="audio-controls">
+                <button type="button" id="micMuteToggleBtn" class="btn btn-secondary btn-sm" disabled>Mute</button>
+                <div class="volume-wrap">
+                  <span>Vol</span>
+                  <input type="range" id="micVolumeSlider" min="0" max="100" value="85" aria-label="Audio volume">
+                  <span id="micVolumeValue">85%</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="micSessionBar" class="session-bar hidden">
+              <div class="session-metrics">
+                <span id="micConnState" class="badge badge-pending">Connecting</span>
+                <span id="micDuration">00:00</span>
+                <span id="micStatsText">--</span>
+              </div>
+              <button type="button" id="micStopBtn" class="btn btn-danger btn-sm">Stop Sharing</button>
+            </div>
+
+            <div id="micRequestBox" class="control-box">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="micDurationSelect">Session Limit</label>
+                <select id="micDurationSelect">
+                  <option value="5">5 minutes</option>
+                  <option value="15" selected>15 minutes</option>
+                  <option value="30">30 minutes</option>
+                  <option value="60">60 minutes</option>
+                </select>
+              </div>
+              <button type="button" id="requestMicBtn" class="btn btn-primary">Request Live Microphone</button>
+            </div>
+          </div>
+
+          <!-- LOCATION TAB -->
+          <div id="tab-location" class="tab-panel" role="tabpanel">
+            <div id="locationMap" class="map-stage"></div>
+
+            <div class="coords-grid">
+              <div class="coord-box">
+                <span>Latitude</span>
+                <strong id="locLat">--</strong>
+              </div>
+              <div class="coord-box">
+                <span>Longitude</span>
+                <strong id="locLng">--</strong>
+              </div>
+              <div class="coord-box">
+                <span>Accuracy</span>
+                <strong id="locAccuracy">--</strong>
+              </div>
+              <div class="coord-box">
+                <span>Last Updated</span>
+                <strong id="locUpdated">--</strong>
+              </div>
+            </div>
+
+            <div id="locSessionBar" class="session-bar hidden">
+              <div class="session-metrics">
+                <span id="locStatusBadge" class="badge badge-pending">Waiting</span>
+                <span id="locDuration">00:00</span>
+              </div>
+              <button type="button" id="locStopBtn" class="btn btn-danger btn-sm">Stop Sharing</button>
+            </div>
+
+            <div id="locRequestBox" class="control-box">
+              <div class="control-row">
+                <div>
+                  <label for="locModeSelect">Sharing Mode</label>
+                  <select id="locModeSelect">
+                    <option value="live" selected>Live (Time-Limited)</option>
+                    <option value="once">One-Time Location Fix</option>
+                  </select>
+                </div>
+                <div id="locDurationGroup">
+                  <label for="locDurationSelect">Session Limit</label>
+                  <select id="locDurationSelect">
+                    <option value="5">5 minutes</option>
+                    <option value="15" selected>15 minutes</option>
+                    <option value="30">30 minutes</option>
+                    <option value="60">60 minutes</option>
+                  </select>
+                </div>
+              </div>
+              <button type="button" id="requestLocBtn" class="btn btn-primary">Request GPS Location</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Pair New Device Modal -->
+  <div id="pairModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pairModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="pairModalTitle">Pair Android Device</h2>
+        <button type="button" class="btn btn-tertiary btn-sm" data-close-modal="pairModal">Close</button>
+      </div>
+      <div class="form-group">
+        <label for="pairLabelInput">Device Label (Optional)</label>
+        <input type="text" id="pairLabelInput" placeholder="e.g. Field Tablet 01" maxlength="64">
+      </div>
+      <button type="button" id="generatePairCodeBtn" class="btn btn-primary btn-full">Generate Pairing Code</button>
+
+      <div id="pairResultBox" class="hidden" style="margin-top:14px;">
+        <div class="form-group">
+          <label>Server URL</label>
+          <div class="code-box" style="font-size:12px; color:var(--info); letter-spacing:0;">
+            <span id="pairServerUrl" style="word-break:break-all;"></span>
+            <button type="button" id="copyServerUrlBtn" class="btn btn-secondary btn-sm">Copy</button>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:6px;">
+          <label>One-Time Pairing Code</label>
+          <div class="code-box">
+            <span id="pairCodeValue">----</span>
+            <button type="button" id="copyPairCodeBtn" class="btn btn-secondary btn-sm">Copy</button>
+          </div>
+        </div>
+        <p id="pairExpiryText" class="helper-text"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rename Device Modal -->
+  <div id="renameModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="renameModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="renameModalTitle">Rename Device</h2>
+        <button type="button" class="btn btn-tertiary btn-sm" data-close-modal="renameModal">Close</button>
+      </div>
+      <form id="renameForm">
+        <div class="form-group">
+          <label for="renameInput">Device Name</label>
+          <input type="text" id="renameInput" required maxlength="64">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="renameModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Security & Audit Modal -->
+  <div id="securityModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="securityModalTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2 id="securityModalTitle">Security &amp; Audit Logs</h2>
+        <button type="button" class="btn btn-tertiary btn-sm" data-close-modal="securityModal">Close</button>
+      </div>
+
+      <form id="changePasswordForm" style="margin-bottom:16px;">
+        <div class="control-row">
+          <div class="form-group">
+            <label for="currentPasswordInput">Current Password</label>
+            <input type="password" id="currentPasswordInput" required>
+          </div>
+          <div class="form-group">
+            <label for="newPasswordInput">New Strong Password (min 10 chars)</label>
+            <input type="password" id="newPasswordInput" required minlength="10">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">Update Admin Password</button>
+      </form>
+
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <label style="margin:0;">Recent Security Events</label>
+          <button type="button" id="refreshAuditBtn" class="btn btn-tertiary btn-sm">Refresh</button>
+        </div>
+        <div id="auditLogList" class="audit-list">
+          <div class="audit-row"><span class="helper-text">Loading...</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/webrtc.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

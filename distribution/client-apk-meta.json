@@ -1,0 +1,11 @@
+{
+  "appName": "Device Connect Client",
+  "packageName": "com.deviceconnect.client",
+  "versionName": "2.1.0",
+  "versionCode": 3,
+  "fileName": "Device-Connect-Client.apk",
+  "sizeBytes": 52206340,
+  "sha256": "0e3738f8d9a60756a2db9a9372d981706a45aeea2514d5a06e1ebaea1b9f0633",
+  "buildType": "debug",
+  "builtAt": 1795695625640
+}

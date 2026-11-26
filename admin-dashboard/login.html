@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In · Device Connect</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="login-shell">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-icon" aria-hidden="true">
+          <img src="/assets/logo.svg" alt="" width="20" height="20">
+        </div>
+        <div>
+          <h1 style="font-size:17px; font-weight:600; line-height:1.2;">Device Connect</h1>
+          <small style="color:var(--text-secondary); font-size:12px;">Admin Console</small>
+        </div>
+      </div>
+
+      <div id="loginError" class="alert-error" role="alert"></div>
+
+      <form id="loginForm" autocomplete="off">
+        <div class="form-group">
+          <label for="adminPassword">Administrator Password</label>
+          <input
+            type="password"
+            id="adminPassword"
+            name="password"
+            placeholder="Enter password"
+            required
+            autofocus
+          >
+        </div>
+        <button type="submit" id="loginBtn" class="btn btn-primary btn-full">Sign In</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="/js/login.js"></script>
+</body>
+</html>

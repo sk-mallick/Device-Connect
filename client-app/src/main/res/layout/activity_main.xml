@@ -1,0 +1,643 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootCoordinator"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dc_bg_app">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/dc_bg_header"
+        app:elevation="0dp"
+        app:liftOnScroll="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/dc_app_bar_height"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/dc_space_16"
+            android:paddingVertical="@dimen/dc_space_8">
+
+            <FrameLayout
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="@drawable/dc_bg_brand_icon">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/ic_client_logo" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/dc_space_10"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_name"
+                    android:textAppearance="@style/TextAppearance.DC.Title" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:id="@+id/headerStatusDot"
+                        android:layout_width="7dp"
+                        android:layout_height="7dp"
+                        android:background="@drawable/dc_bg_status_dot"
+                        android:backgroundTint="@color/dc_text_muted" />
+
+                    <TextView
+                        android:id="@+id/headerSubtitleText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="Not paired"
+                        android:textAppearance="@style/TextAppearance.DC.Secondary" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/clientSettingsBtn"
+                android:layout_width="@dimen/dc_touch_target_min"
+                android:layout_height="@dimen/dc_touch_target_min"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Settings"
+                android:src="@drawable/dc_ic_settings"
+                app:tint="@color/dc_text_secondary" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/dc_divider" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/dc_space_16"
+            android:paddingTop="@dimen/dc_space_12"
+            android:paddingBottom="@dimen/dc_space_20">
+
+            <!-- UNPAIRED SETUP CARD -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/setupCard"
+                style="@style/Widget.DC.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/dc_space_16">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Pair With Admin"
+                        android:textAppearance="@style/TextAppearance.DC.CardHeading" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Scan the QR code from Device Connect Admin on the same Wi-Fi."
+                        android:textAppearance="@style/TextAppearance.DC.Helper" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/scanQrButton"
+                        style="@style/Widget.DC.Button.Primary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/dc_space_12"
+                        android:text="Scan Pairing QR Code"
+                        app:icon="@drawable/dc_ic_qr"
+                        app:iconGravity="textStart" />
+
+                    <LinearLayout
+                        android:id="@+id/discoveredServerBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/dc_space_10"
+                        android:background="@drawable/dc_bg_code_box"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="@dimen/dc_space_10"
+                        android:paddingVertical="@dimen/dc_space_8"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Admin Found on Wi-Fi"
+                                android:textAppearance="@style/TextAppearance.DC.Badge"
+                                android:textColor="@color/dc_success" />
+
+                            <TextView
+                                android:id="@+id/discoveredServerUrlText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="monospace"
+                                android:textColor="@color/dc_info"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/useDiscoveredButton"
+                            style="@style/Widget.DC.Button.Tertiary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Use" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginVertical="@dimen/dc_space_12"
+                        android:background="@color/dc_divider" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Manual Pairing Fallback"
+                        android:textAppearance="@style/TextAppearance.DC.Helper" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.DC.TextInputLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/dc_space_8"
+                        android:hint="Admin Server URL (http://...)">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/serverUrlInput"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textUri"
+                            android:singleLine="true" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.DC.TextInputLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/dc_space_8"
+                        android:hint="Device Name">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/deviceNameInput"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textCapWords"
+                            android:singleLine="true" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.DC.TextInputLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/dc_space_8"
+                        android:hint="Pairing Code (XXXX-XXXX)">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/pairingCodeInput"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="monospace"
+                            android:inputType="textCapCharacters"
+                            android:singleLine="true" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <TextView
+                        android:id="@+id/setupErrorText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/dc_space_6"
+                        android:textColor="@color/dc_error_text"
+                        android:textSize="12sp"
+                        android:visibility="gone" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/pairConnectButton"
+                        style="@style/Widget.DC.Button.Secondary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/dc_space_10"
+                        android:text="Pair Manually" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- MINIMALISTIC PAIRED DASHBOARD -->
+            <LinearLayout
+                android:id="@+id/pairedContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- 1. ACTIVE SHARING BANNER + STOP CONTROL (shown ONLY when authorized/active) -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/activeSessionCard"
+                    style="@style/Widget.DC.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/dc_space_12"
+                    android:visibility="gone"
+                    app:cardBackgroundColor="@color/dc_error_bg"
+                    app:strokeColor="@color/dc_error">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/dc_space_12">
+
+                        <TextView
+                            android:id="@+id/activeSessionTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Sharing Active"
+                            android:textAppearance="@style/TextAppearance.DC.CardHeading"
+                            android:textColor="@color/dc_error_text" />
+
+                        <TextView
+                            android:id="@+id/activeSessionDetails"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:textAppearance="@style/TextAppearance.DC.Secondary" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/stopAllSharingButton"
+                            style="@style/Widget.DC.Button.Danger"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dc_space_10"
+                            android:text="Stop Sharing" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- 2. COMPACT CONNECTION ROW -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.DC.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/dc_space_12">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/deviceNameText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Android Device"
+                                android:textAppearance="@style/TextAppearance.DC.CardHeading" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <View
+                                    android:id="@+id/connectionStatusDot"
+                                    android:layout_width="7dp"
+                                    android:layout_height="7dp"
+                                    android:background="@drawable/dc_bg_status_dot" />
+
+                                <TextView
+                                    android:id="@+id/connectionStatusText"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="6dp"
+                                    android:text="Disconnected"
+                                    android:textAppearance="@style/TextAppearance.DC.Badge" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <com.google.android.material.switchmaterial.SwitchMaterial
+                            android:id="@+id/connectionSwitch"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="Toggle connection"
+                            android:minWidth="@dimen/dc_touch_target_min"
+                            android:minHeight="@dimen/dc_touch_target_min"
+                            app:thumbTint="@color/dc_switch_thumb"
+                            app:trackTint="@color/dc_switch_track" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- 3. PERMISSION READINESS CARD (Strictly Separate from Active Sharing) -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.DC.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dc_space_12">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/dc_space_12">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Permission Readiness"
+                                android:textAppearance="@style/TextAppearance.DC.CardHeading" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/managePermissionsBtn"
+                                style="@style/Widget.DC.Button.Tertiary"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:minHeight="36dp"
+                                android:paddingHorizontal="6dp"
+                                android:text="Manage" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dc_space_8"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="@dimen/dc_icon_std"
+                                android:layout_height="@dimen/dc_icon_std"
+                                android:contentDescription="Camera permission"
+                                android:src="@drawable/dc_ic_camera"
+                                app:tint="@color/dc_link" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/dc_space_8"
+                                android:layout_weight="1"
+                                android:text="Camera"
+                                android:textAppearance="@style/TextAppearance.DC.Body" />
+
+                            <TextView
+                                android:id="@+id/permReadyCameraBadge"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/dc_bg_pill"
+                                android:paddingHorizontal="10dp"
+                                android:paddingVertical="3dp"
+                                android:textAppearance="@style/TextAppearance.DC.Badge" />
+                        </LinearLayout>
+
+                        <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="@dimen/dc_space_8" android:background="@color/dc_divider" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="@dimen/dc_icon_std"
+                                android:layout_height="@dimen/dc_icon_std"
+                                android:contentDescription="Microphone permission"
+                                android:src="@drawable/dc_ic_mic"
+                                app:tint="@color/dc_auth" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/dc_space_8"
+                                android:layout_weight="1"
+                                android:text="Microphone"
+                                android:textAppearance="@style/TextAppearance.DC.Body" />
+
+                            <TextView
+                                android:id="@+id/permReadyMicBadge"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/dc_bg_pill"
+                                android:paddingHorizontal="10dp"
+                                android:paddingVertical="3dp"
+                                android:textAppearance="@style/TextAppearance.DC.Badge" />
+                        </LinearLayout>
+
+                        <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="@dimen/dc_space_8" android:background="@color/dc_divider" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="@dimen/dc_icon_std"
+                                android:layout_height="@dimen/dc_icon_std"
+                                android:contentDescription="Location permission"
+                                android:src="@drawable/dc_ic_location"
+                                app:tint="@color/dc_success" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/dc_space_8"
+                                android:layout_weight="1"
+                                android:text="Location"
+                                android:textAppearance="@style/TextAppearance.DC.Body" />
+
+                            <TextView
+                                android:id="@+id/permReadyLocationBadge"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/dc_bg_pill"
+                                android:paddingHorizontal="10dp"
+                                android:paddingVertical="3dp"
+                                android:textAppearance="@style/TextAppearance.DC.Badge" />
+                        </LinearLayout>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/locationDisabledBannerBtn"
+                            style="@style/Widget.DC.Button.Tertiary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dc_space_6"
+                            android:text="Location services are disabled · Open Settings"
+                            android:textColor="@color/dc_warning"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- 4. LIVE SHARING STATUS CARD (Actual Active Hardware Only) -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.DC.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dc_space_12">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/dc_space_12">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Sharing Status"
+                            android:textAppearance="@style/TextAppearance.DC.CardHeading" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dc_space_10"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="@dimen/dc_icon_std"
+                                android:layout_height="@dimen/dc_icon_std"
+                                android:contentDescription="Camera sharing"
+                                android:src="@drawable/dc_ic_camera"
+                                app:tint="@color/dc_text_secondary" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/dc_space_8"
+                                android:layout_weight="1"
+                                android:text="Camera"
+                                android:textAppearance="@style/TextAppearance.DC.Body" />
+
+                            <TextView
+                                android:id="@+id/cameraStatusBadge"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/dc_bg_pill"
+                                android:paddingHorizontal="10dp"
+                                android:paddingVertical="3dp"
+                                android:text="Idle"
+                                android:textAppearance="@style/TextAppearance.DC.Badge" />
+                        </LinearLayout>
+
+                        <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="@dimen/dc_space_8" android:background="@color/dc_divider" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="@dimen/dc_icon_std"
+                                android:layout_height="@dimen/dc_icon_std"
+                                android:contentDescription="Audio sharing"
+                                android:src="@drawable/dc_ic_mic"
+                                app:tint="@color/dc_text_secondary" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/dc_space_8"
+                                android:layout_weight="1"
+                                android:text="Audio"
+                                android:textAppearance="@style/TextAppearance.DC.Body" />
+
+                            <TextView
+                                android:id="@+id/micStatusBadge"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/dc_bg_pill"
+                                android:paddingHorizontal="10dp"
+                                android:paddingVertical="3dp"
+                                android:text="Idle"
+                                android:textAppearance="@style/TextAppearance.DC.Badge" />
+                        </LinearLayout>
+
+                        <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="@dimen/dc_space_8" android:background="@color/dc_divider" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="@dimen/dc_icon_std"
+                                android:layout_height="@dimen/dc_icon_std"
+                                android:contentDescription="Location sharing"
+                                android:src="@drawable/dc_ic_location"
+                                app:tint="@color/dc_text_secondary" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/dc_space_8"
+                                android:layout_weight="1"
+                                android:text="Location"
+                                android:textAppearance="@style/TextAppearance.DC.Body" />
+
+                            <TextView
+                                android:id="@+id/locationStatusBadge"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/dc_bg_pill"
+                                android:paddingHorizontal="10dp"
+                                android:paddingVertical="3dp"
+                                android:text="Idle"
+                                android:textAppearance="@style/TextAppearance.DC.Badge" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
